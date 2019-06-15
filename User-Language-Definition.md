@@ -5,8 +5,8 @@ Below is a formal definition of the user language followed by an explanation for
 [rule] -> [condition] --> [command] ";"  
 [command] -> [update]* ([update] | [action])  
 [update] -> [field] := ([function] | [field])  
-[action] -> {gamestate change} | ( [function] "(" [param]* ")" )  
-[function] "(" [param] ")" := "let" {string} "(" [param] ")" "=" [program]  
+[action] -> {gamestate change} | ( {function} "(" [param]* ")" )  
+{function} "(" [param] ")" := "let" {string} "(" [param] ")" "=" [program]  
 [param] ->  ( {int} | {boolean} | {string} | {float} | [field] )*  
 [condition] -> [conjunction] ( "or" [conjunction] )*  
 [conjunction] -> [relation] ( "and" [relation] )*  
