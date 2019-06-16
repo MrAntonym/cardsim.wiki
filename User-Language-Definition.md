@@ -1,4 +1,4 @@
-Below is a formal definition of the user language followed by an explanation for practical use.  
+Below is a formal definition of the user language. For a more practical guide to its use try the Scripting Tutorial.  
 ([] enclose non-terminals, {} enclose terminals, "" enclose tokens, * follows an optional 0 or more (non-)terminals of a certain type)  
   
 [program] -> [rule] [rule]*  
