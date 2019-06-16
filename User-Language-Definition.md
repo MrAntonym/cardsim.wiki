@@ -1,9 +1,8 @@
 Below is the [EBNF](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) grammar of the user language. For a more practical guide to its use try the [Scripting Tutorial](https://github.com/MrAntonym/cardsim/wiki/Scripting-Tutorial).  
 ([] enclose non-terminals, {} enclose terminals, "" enclose tokens, * follows an optional 0 or more (non-)terminals of a certain type)  
-  
+## The Grammar
 program = game-name, {player-type},{trait}, {slot}, {rule}
-
-#Fields  
+#### Fields  
 game-name = identifier  
 player-type = identifier, **":"**, int  
 trait = identifier, trait-type, trait-var  
@@ -12,10 +11,9 @@ trait-var = **"["**,{identifier},**"]"** | **"int-restriction"**, **"("**,range,
 range = int, "-", int    
 slot = **"universal"**, **":"**, int, [{slot-declaration}]
 slot-declaration = identifier, **":"**, **"["**,{identifier},**"]"**
-
-#Rules
+#### Rules
 rule = **"if"**, condition, **"then"**, command, **";"** | command, **";"**  
-command = [update]* ([update] | [action])  
+command = [update]* ([update] | [action])  // Needs work from here on
 update = [field] := ([function] | [field])  
 action = {gamestate change} | ( {function} ( [param]* ) )  
 {function} ( [param] ) := let {string} ( [param] ) = [program]  
