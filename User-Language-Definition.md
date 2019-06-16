@@ -21,5 +21,4 @@ Below is a formal definition of the user language followed by an explanation for
   
 [**Current Issues**]  
 The curly brackets around condition in the relation definition, I don't know what they mean. They didn't seem necessary (or the condition part) so it was removed in this definition.  
-Cleanup of syntax is only done up to [param].  
 How is the random supposed to be done?  
