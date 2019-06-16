@@ -2,7 +2,7 @@ Below is a formal definition of the user language. For a more practical guide to
 ([] enclose non-terminals, {} enclose terminals, "" enclose tokens, * follows an optional 0 or more (non-)terminals of a certain type)  
   
 [program] -> [rule] [rule]*  
-[rule] -> [condition] --> [command] ";"  
+[rule] -> "if" [condition] "then" [command] ";" | [command]  
 [command] -> [update]* ([update] | [action])  
 [update] -> [field] := ([function] | [field])  
 [action] -> {gamestate change} | ( {function} "(" [param]* ")" )  
@@ -14,7 +14,7 @@ Below is a formal definition of the user language. For a more practical guide to
 [rel] -> "<" | "<=" | "=" | ">=" | ">" | "!="  
 [expr] -> [term] ( [addop] [term] )*  
 [term] -> [factor] ( [mulop] [factor] )*  
-[factor] -> {int} |  "(" [expr] ")" | "-" [factor] | random [ expr ] //unary -, not subtraction  
+[factor] -> {int} |  "(" [expr] ")" | "-" [factor] | "random" [expr] //unary -, not subtraction  
 [field] ->  {player} "." {slot} | "universal" "." {slot} | {card} | {slot} "." {int} | {slot}  
 [addop] -> "+" | "-" //subtraction -, not unary 
 [mulop] -> "*" | "/" | "mod"  
