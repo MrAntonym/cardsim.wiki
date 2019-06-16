@@ -1,15 +1,19 @@
 Below is the [EBNF](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) grammar of the user language. For a more practical guide to its use try the [Scripting Tutorial](https://github.com/MrAntonym/cardsim/wiki/Scripting-Tutorial).  
 ([] enclose non-terminals, {} enclose terminals, "" enclose tokens, * follows an optional 0 or more (non-)terminals of a certain type)  
   
-program = game-name, {player-type},{trait}, {slot}, {rule}  
+program = game-name, {player-type},{trait}, {slot}, {rule}
+
+#Fields  
 game-name = identifier  
 player-type = identifier, **":"**, int  
 trait = identifier, trait-type, trait-var  
 trait-type = **"string"** | **"int"** | **"enum"** | **"boolean"**  
-trait-var = **"["**,{identifier},**"]"** | **"int-restriction"**, **"("**,range,**")**  
+trait-var = **"["**,{identifier},**"]"** | **"int-restriction"**, **"("**,range,**")"**  
 range = int, "-", int    
 slot = **"universal"**, **":"**, int, [{slot-declaration}]
-slot-declaration = identifier, **":"**, **"["**,{identifier},**"]"**  
+slot-declaration = identifier, **":"**, **"["**,{identifier},**"]"**
+
+#Rules
 rule = **"if"**, condition, **"then"**, command, **";"** | command, **";"**  
 command = [update]* ([update] | [action])  
 update = [field] := ([function] | [field])  
