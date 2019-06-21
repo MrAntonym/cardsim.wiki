@@ -3,16 +3,26 @@ The largest construct in the language is a Rule. Rules can be invoked by other R
 Each of these either alters the Gamestate or alters stack. The stack is cleared every time a player invokes a Rule and then it holds Objects which can be accessed by all Rules invoked thereafter.  
   
 ### Documentation  
-Below is documentation for each of the defined tokens. Included is the depth of the stack that they will interact with (usually delete) and what they will push onto the stack.  
+Below is documentation for each of the defined tokens. Included is the depth of the stack that they will interact with (usually delete), what they will push onto the stack, and what each input is to be (1 is the top of the stack, etc.).  
   
 **createCard**  
-depth = 3
-Takes the top element of the stack as the card that is to be created, takes the second element of the stack as the slot to place the card when it is created, and takes the third element of the stack as the index of the stack in which to place the card. Setting the index to an index where a card is already present will result in moving that card and each succeeding card in the slot up one index until there are no conflicts. Setting the index to -1 will place the new card at an index 1 greater than the card in that slot with the highest index or in index 0 if no other cards are present. All elements taken in are removed from the stack and no elements are added to the stack.  
+depth = 3  
+1: (card) the type of card that is to be created.  
+2: (slot) the slot where the card is to be placed after it is created.  
+3: (int) the index of the slot where the card is to be inserted.  
+Setting the index to an index where a card is already present will result in moving that card and each succeeding card in the slot up one index until there are no conflicts. Setting the index to -1 will place the new card at an index 1 greater than the card in that slot with the highest index or in index 0 if no other cards are present. All elements taken in are removed from the stack and no elements are added to the stack.  
   
 **removeCard**  
 depth = 2  
-Takes the top element of the stack as the slot from which to remove a card and takes the second element of the stack as the index of the card to be removed in that slot. The specified card is then removed. All elements taken in are removed from the stack and no elements are added to the stack.  
+1: (slot) the slot where the card to be removed is located.  
+2: (int) the index of the slot where the card is located.
+The specified card is removed from the gamestate. All elements taken in are removed from the stack and no elements are added to the stack.  
   
 **moveCard**  
 depth = 4  
+1: (slot) the slot where the card begins.
+2: (int) the index of the slot where the card begins.
+3: (slot) the slot where the card is to be inserted.
+4: (int) the index of the slot where the card is to be inserted.
+Setting the index to an index where a card is already present will result in moving that card and each succeeding card in the slot up one index until there are no conflicts. Setting the index to -1 will move the card to an index 1 greater than the card in that slot with the highest index or in index 0 if no other cards are present. All elements taken in are removed from the stack and no elements are added to the stack.  
 ...
