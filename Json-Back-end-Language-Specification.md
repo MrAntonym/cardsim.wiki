@@ -20,9 +20,24 @@ The specified card is removed from the gamestate. All elements taken in are remo
   
 **moveCard**  
 depth = 4  
-1: (slot) the slot where the card begins.
-2: (int) the index of the slot where the card begins.
-3: (slot) the slot where the card is to be inserted.
-4: (int) the index of the slot where the card is to be inserted.
-Setting the index to an index where a card is already present will result in moving that card and each succeeding card in the slot up one index until there are no conflicts. Setting the index to -1 will move the card to an index 1 greater than the card in that slot with the highest index or in index 0 if no other cards are present. All elements taken in are removed from the stack and no elements are added to the stack.  
-...
+1: (slot) the slot where the card begins.  
+2: (int) the index of the slot where the card begins.  
+3: (slot) the slot where the card is to be inserted.  
+4: (int) the index of the slot where the card is to be inserted.  
+Setting the index to an index where a card is already present will result in moving that card and each succeeding card in the slot up one index until there are no conflicts. Setting the target index to -1 will move the card to an index 1 greater than the card in that slot with the highest index or in index 0 if no other cards are present. All elements taken in are removed from the stack and no elements are added to the stack.  
+
+**setCardState**  
+depth = 3  
+1: (slot) the slot where the card is located.  
+2: (int) the index of the slot where the card is located.  
+3: (state) the state to which the card should be changed.  
+All stack elements that are taken in are removed from the stack and no elements are added to the stack.  
+
+**addCardTrait**  
+depth = 3
+1: (slot) the slot where the card is located.  
+2: (int) the index of the slot where the card is located.  
+3: (trait) the trait which is to be added to the card.  
+All stack elements that are taken in are removed from the stack and no elements are added to the stack.  
+
+**removeCardTrait**  
